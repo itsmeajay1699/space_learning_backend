@@ -1,0 +1,71 @@
+# REST API Testing for Space Learning
+# Use this file with REST Client extension in VS Code
+
+### Health Check
+GET http://localhost:3000/health
+
+### Create a Student
+POST http://localhost:3000/api/students
+Content-Type: application/json
+
+{
+  "name": "Test Astronaut"
+}
+
+### Get Student by ID
+GET http://localhost:3000/api/students/1
+
+### Add Stars to Student
+POST http://localhost:3000/api/students/1/stars
+Content-Type: application/json
+
+{
+  "stars": 25
+}
+
+### Update Student Rank
+PUT http://localhost:3000/api/students/1/rank
+
+### Get Student Missions
+GET http://localhost:3000/api/missions/student/1
+
+### Create Mission (without file upload - for testing)
+# Note: For file upload, use Postman or curl
+# POST http://localhost:3000/api/missions
+# Content-Type: multipart/form-data
+# student_id: 1
+# title: Test Mission
+# subject: Mathematics
+# difficulty: easy
+
+### Get Mission with Questions
+GET http://localhost:3000/api/missions/1
+
+### Get Questions for Mission
+GET http://localhost:3000/api/questions/mission/1
+
+### Submit Answer
+POST http://localhost:3000/api/questions/answer
+Content-Type: application/json
+
+{
+  "student_id": 1,
+  "question_id": 1,
+  "mission_id": 1,
+  "student_answer": "8"
+}
+
+### Get Hint
+POST http://localhost:3000/api/ai/hint
+Content-Type: application/json
+
+{
+  "question_text": "What is 5 + 3?",
+  "student_name": "Alex"
+}
+
+### Test Image Upload with curl
+# curl -X POST http://localhost:3000/api/ai/analyze-assignment \
+#   -F "image=@/path/to/your/image.jpg" \
+#   -F "student_id=1" \
+#   -F "student_name=Alex"
